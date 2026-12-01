@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 
 CURL_IMPERSONATE_VER = "v2.3.1"
 CURL_IMPERSONATE_WRAPPER = "curl_chrome131_android"
-APK_FETCH_VER = "v1.3.3"
+APK_FETCH_VER = "v1.4.1"
 
 
 class Apk(BaseModel):
