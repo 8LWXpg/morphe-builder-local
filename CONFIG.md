@@ -25,7 +25,7 @@ patch-source      = "MorpheApp/morphe-patches"  # default: "MorpheApp/morphe-pat
 patch-version     = "latest"   # default: "latest"
 version           = "latest"     # default: "latest"
 archive-dlurl     = ""         # default: ""
-included-patches  = ["Some Patch"]  # default: []
+included-patches  = ["Some Patch", {"Another Patch" = {option = "string value"} }]  # default: []
 excluded-patches  = ["Some Patch", "Some Other Patch"]  # default: []
 exclusive-patches = false      # default: false
 patcher-args      = ["-OdarkThemeBackgroundColor=#FF0F0F0F" "-Oanother-option=value"]
@@ -38,7 +38,7 @@ patcher-args      = ["-OdarkThemeBackgroundColor=#FF0F0F0F" "-Oanother-option=va
 - `patch-version` (string, default: `"latest"`) — Patches bundle version. Accepted: `"latest"`, `"dev"`, or `v?X.Y.Z` (optionally `-dev.N`), e.g. `"v2.160.0"`.
 - `version` (string, default: `"latest"`) — Base APK version to use. Accepted: `"latest"`, `"dev"` or a specific version number (e.g. `"17.40.41"`, may include suffixes like `"-release.0"`).
 - `archive-dlurl` (string, default: `""`) — Optional `archive.org` download URL. If set, this source is tried first before fallback APK sources (`dl-apk.sh`: archive-dlurl → apk-fetch: apkcombo → apkpure → apkmirror).
-- `included-patches` (list[str], default: `[]`) — List of non-default patches to include.
+- `included-patches` (list[str], default: `[]`) — List of non-default patches to include and patch with their options as command line string.
 - `excluded-patches` (list[str], default: `[]`) — List of patches to exclude.
 - `exclusive-patches` (bool, default: `false`) — If `true`, exclude all patches by default (only patches listed in `included-patches` are applied).
 - `patcher-args` (list[str], default: `[]`) — Additional arguments passed to the Morphe CLI patcher.
