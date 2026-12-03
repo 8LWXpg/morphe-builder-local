@@ -100,8 +100,7 @@ class FileConfig(Model):
     parallel_jobs: int = 1
     cli_version: PatchVersion = "latest"
     # every unknown top-level table is an app
-    # pyrefly: ignore[bad-override-mutable-attribute]
-    __pydantic_extra__: dict[str, FileApp] = Field(init=False)
+    __pydantic_extra__: dict[str, FileApp] = Field(init=False)  # ty: ignore[incompatible-mutable-override]
 
 
 class PatchInclude(NamedTuple):

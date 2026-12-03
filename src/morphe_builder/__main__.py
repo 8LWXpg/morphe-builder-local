@@ -28,7 +28,6 @@ def main(app: list[str]):
     changelog.append(note)
 
     patch_keys = cfg.patches()
-    patches: dict[PatchKey, Patch] = {}
     with ThreadPoolExecutor(cfg.parallel_jobs) as ex:
         # pyrefly: ignore [implicit-any-lambda]
         results = list(ex.map(lambda k: (k, k.download()), patch_keys))
@@ -55,7 +54,7 @@ def main(app: list[str]):
 
     exists = (
         subprocess.run(
-            ["gh", "release", "view", tag],
+            ["fj", "release", "view", tag],
             capture_output=True,
         ).returncode
         == 0
@@ -63,14 +62,12 @@ def main(app: list[str]):
 
     if exists:
         logger.info("updating existing release %s...", tag)
-        subprocess.run(["gh", "release", "upload", tag, *files, "--clobber"], check=True)
-        subprocess.run(
-            ["gh", "release", "edit", tag, "-n", notes, "-t", "Morphe Build"], check=True
-        )
+        subprocess.run(["fj", "release", "upload", tag, *files, "--clobber"], check=True)
+        subprocess.run(["fj", "release", "edit", tag, "-b", notes], check=True)
     else:
         logger.info("creating release %s...", tag)
         subprocess.run(
-            ["gh", "release", "create", tag, *files, "-n", notes, "-t", "Morphe Build"],
+            ["fj", "release", "create", tag, "-T", *files, "-b", notes],
             check=True,
         )
 

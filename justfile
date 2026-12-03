@@ -7,7 +7,7 @@ build *args:
 
 check:
     uv run lint-imports --no-logo
-    uv run pyrefly check
+    uv run ty check
     uv run ruff format --check
     uv run ruff check
 

@@ -82,7 +82,7 @@ class Lazy[T]:
     def get(self) -> T:
         if not self._done:
             with self._lock:
-                self._value = self._fn()  # type: ignore[misc]
+                self._value = self._fn()  # ty: ignore[not-callable]
                 self._done = True
                 self._fn = None
         return self._value
