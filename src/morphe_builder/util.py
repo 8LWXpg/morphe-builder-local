@@ -61,6 +61,7 @@ def gh_asset(repo: str, patterns: list[str], dir: Path, tag: str = "") -> None:
             *chain.from_iterable(("-p", p) for p in patterns),
             "-D",
             dir,
+            "--clobber",
         ],
         check=True,
     )

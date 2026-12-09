@@ -54,7 +54,7 @@ def main(app: list[str]):
 
     exists = (
         subprocess.run(
-            ["fj", "release", "view", tag],
+            ["gh", "release", "view", tag],
             capture_output=True,
         ).returncode
         == 0
@@ -62,12 +62,14 @@ def main(app: list[str]):
 
     if exists:
         logger.info("updating existing release %s...", tag)
-        subprocess.run(["fj", "release", "upload", tag, *files, "--clobber"], check=True)
-        subprocess.run(["fj", "release", "edit", tag, "-b", notes], check=True)
+        subprocess.run(["gh", "release", "upload", tag, *files, "--clobber"], check=True)
+        subprocess.run(
+            ["gh", "release", "edit", tag, "-n", notes, "-t", "Morphe Build"], check=True
+        )
     else:
         logger.info("creating release %s...", tag)
         subprocess.run(
-            ["fj", "release", "create", tag, "-T", *files, "-b", notes],
+            ["gh", "release", "create", tag, *files, "-n", notes, "-t", "Morphe Build"],
             check=True,
         )
 
