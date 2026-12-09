@@ -6,6 +6,7 @@ parallel-jobs = 4
 # see [CONFIG.md](./CONFIG.md) for more detailed explanations
 
 [YouTube]
+enabled = false
 patch-source = "anddea/revanced-patches"
 package-id = "com.google.android.youtube"
 archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.youtube"

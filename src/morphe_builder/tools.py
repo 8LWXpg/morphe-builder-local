@@ -17,7 +17,7 @@ from .util import ARCH, BIN_DIR, Lazy, gh_asset, logger_setup
 
 logger = logging.getLogger(__name__)
 
-CURL_IMPERSONATE_VER = "v2.3.1"
+CURL_IMPERSONATE_VER = "v2.4.2"
 CURL_IMPERSONATE_WRAPPER = "curl_chrome131_android"
 APK_FETCH_VER = "v1.4.1"
 
